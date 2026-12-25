@@ -258,6 +258,63 @@
     });
   }
 
+  function categoryHasBatScript(cat) {
+    var branches = cat.branches || [];
+    for (var i = 0; i < branches.length; i++) {
+      var steps = branches[i].steps || [];
+      for (var j = 0; j < steps.length; j++) {
+        if (steps[j].scriptId) {
+          return true;
+        }
+      }
+    }
+    return false;
+  }
+
+  function getChecklistProgress(cat) {
+    var branch = (cat.branches && cat.branches[0]) || null;
+    var total = branch && branch.steps ? branch.steps.length : 0;
+    if (!branch || !total) {
+      return { done: 0, total: 0 };
+    }
+    var key = 'kb-doctor-checklist-' + cat.id + '-' + branch.id;
+    var saved = utils.storageGet(key, []);
+    var seen = {};
+    var done = 0;
+    if (Array.isArray(saved)) {
+      saved.forEach(function (idx) {
+        if (typeof idx === 'number' && idx >= 0 && idx < total && !seen[idx]) {
+          seen[idx] = true;
+          done++;
+        }
+      });
+    }
+    return { done: done, total: total };
+  }
+
+  function getCategoryFooterMeta(cat) {
+    if (cat.mode === 'checklist') {
+      var progress = getChecklistProgress(cat);
+      if (progress.total > 0 && progress.done === progress.total) {
+        return {
+          text: 'Смена закрыта · ' + progress.total + ' из ' + progress.total,
+          isComplete: true
+        };
+      }
+      return {
+        text: 'Выполнено ' + progress.done + ' из ' + progress.total,
+        isComplete: false
+      };
+    }
+
+    var time = cat.timeEstimate || '~2 мин';
+    if (categoryHasBatScript(cat)) {
+      return { text: 'Есть .bat · ' + time, isComplete: false };
+    }
+    var suffix = cat.manualLabel || 'без скриптов';
+    return { text: time + ' · ' + suffix, isComplete: false };
+  }
+
   function renderCategories() {
     var mount = document.getElementById('category-grid');
     if (!mount) {
@@ -269,10 +326,7 @@
         ? '<span class="badge badge--accent">' + utils.escapeHtml(cat.badge) + '</span>'
         : '';
 
-      var branchCount = (cat.branches || []).length;
-      var footText = cat.mode === 'checklist'
-        ? (cat.branches[0].steps.length + ' шагов')
-        : (branchCount === 1 ? 'Пошаговый разбор' : branchCount + ' сценария');
+      var meta = getCategoryFooterMeta(cat);
 
       return '<a class="category-card" href="troubleshoot.html?category=' + encodeURIComponent(cat.id) + '">' +
         '<div class="category-card-top">' +
@@ -284,8 +338,8 @@
           '<p class="category-card-desc">' + utils.escapeHtml(cat.description) + '</p>' +
         '</div>' +
         '<div class="category-card-foot">' +
-          '<span>' + utils.escapeHtml(footText) + '</span>' +
-          utils.icon('chevron-right', 'icon--xs') +
+          '<span class="category-card-meta tabular-nums' + (meta.isComplete ? ' is-complete' : '') + '">' + utils.escapeHtml(meta.text) + '</span>' +
+          utils.icon('chevron-right', 'icon--xs category-card-arrow') +
         '</div>' +
       '</a>';
     }).join('');
@@ -304,7 +358,7 @@
     mount.innerHTML = featured.map(function (scr) {
       var adminBadge = scr.requiresAdmin
         ? '<span class="badge badge--warning">Админ</span>'
-        : '<span class="badge badge--neutral">Обычный</span>';
+        : '<span class="badge badge--neutral">Обычный запуск</span>';
 
       return '<article class="mini-script-card">' +
         '<div class="mini-script-head">' +
@@ -314,7 +368,7 @@
           '</div>' +
           adminBadge +
         '</div>' +
-        '<p class="mini-script-desc">' + utils.escapeHtml(scr.description) + '</p>' +
+        '<p class="mini-script-desc">' + utils.escapeHtml(scr.summary || scr.description) + '</p>' +
         '<div class="mini-script-actions">' +
           '<button type="button" class="btn btn--primary btn--sm" data-download-script="' + utils.escapeHtml(scr.id) + '">' +
             utils.icon('download', 'icon--xs') +
@@ -339,5 +393,15 @@
     initSearch();
     renderCategories();
     renderFeaturedScripts();
+  });
+
+  window.addEventListener('pageshow', function (e) {
+    if (e.persisted) {
+      renderCategories();
+    }
+  });
+
+  window.addEventListener('storage', function () {
+    renderCategories();
   });
 })();

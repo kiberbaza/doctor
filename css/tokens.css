@@ -22,6 +22,11 @@
 
   --brand-bg: #050A10;
   --brand-border: rgba(15, 23, 42, 0.12);
+  --bg-header: #FFFFFF;
+  --card-hover-border: rgba(0, 158, 194, 0.45);
+  --search-bg: #FFFFFF;
+  --search-border: #CBD5E1;
+  --search-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
   --code-bg: #0F172A;
   --code-text: #E2E8F0;
   --code-border: #1E293B;
@@ -50,8 +55,13 @@
   --danger: #EF4444;
   --danger-soft: #2D1418;
 
-  --brand-bg: #050A10;
-  --brand-border: #232A38;
+  --brand-bg: transparent;
+  --brand-border: transparent;
+  --bg-header: #050A10;
+  --card-hover-border: rgba(6, 182, 212, 0.45);
+  --search-bg: #12161F;
+  --search-border: #333E52;
+  --search-shadow: none;
   --code-bg: #070A0F;
   --code-text: #E2E8F0;
   --code-border: #232A38;

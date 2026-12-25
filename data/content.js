@@ -166,8 +166,9 @@ window.DOCTOR_DATA = {
       category: 'network',
       categoryLabel: 'Сеть и Zapret',
       requiresAdmin: true,
-      featured: true,
-      description: 'Очищает кэш DNS, сбрасывает стек Winsock, перезапускает службу WlanSvc и обновляет IP-адрес.',
+      featured: false,
+      summary: 'Обновляет IP-адрес (release/renew), очищает кэш DNS и перезапускает службу Wi-Fi (WlanSvc) без перезагрузки Windows.',
+      description: 'Обновляет IP-адрес (release/renew), очищает кэш DNS и перезапускает службу Wi-Fi (WlanSvc) без перезагрузки Windows.',
       keywords: [
         'вайфай',
         'wifi',
@@ -183,18 +184,16 @@ window.DOCTOR_DATA = {
         '@echo off',
         'net session >nul 2>&1 || (echo Ошибка: запустите файл через ПКМ -^> «Запуск от имени администратора» & pause & exit /b 1)',
         'title KiberБАЗА Доктор - Сброс сети и Wi-Fi',
-        'echo [1/4] Очищаем кэш DNS...',
-        'ipconfig /flushdns >nul',
-        'echo [2/4] Сбрасываем сетевой стек Winsock...',
-        'netsh winsock reset >nul 2>&1',
-        'echo [3/4] Перезапускаем службу автонастройки Wi-Fi...',
-        'net stop WlanSvc /y >nul 2>&1',
-        'net start WlanSvc >nul 2>&1',
-        'echo [4/4] Обновляем IP-адрес...',
+        'echo [1/3] Обновляем IP-адрес (release / renew)...',
         'ipconfig /release >nul 2>&1',
         'ipconfig /renew >nul 2>&1',
+        'echo [2/3] Очищаем кэш DNS...',
+        'ipconfig /flushdns >nul',
+        'echo [3/3] Перезапускаем службу автонастройки Wi-Fi (WlanSvc)...',
+        'net stop WlanSvc /y >nul 2>&1',
+        'net start WlanSvc >nul 2>&1',
         'echo.',
-        'echo Готово! Проверьте подключение к школьному Wi-Fi. Если интернет не появился, перезагрузите ноутбук.',
+        'echo Готово! Перезагрузка не требуется. Проверьте подключение к школьному Wi-Fi.',
         'pause'
       ].join('\n')
     },
@@ -256,8 +255,9 @@ window.DOCTOR_DATA = {
       shortTitle: 'Уборка ПК',
       category: 'cleanup',
       categoryLabel: 'Уборка',
-      requiresAdmin: true,
-      featured: false,
+      requiresAdmin: false,
+      featured: true,
+      summary: 'Закрывает браузеры, удаляет мусорное ПО, чистит Загрузки и Корзину, возвращает стандартные обои, экран блокировки, названия и сортировку иконок.',
       description: 'Закрывает браузеры, удаляет мусорное ПО (Мир Танков/Lesta, VK Play, Zona, MediaGet, uTorrent, BlueStacks, Amigo, Opera GX и др.), чистит Загрузки и Корзину, возвращает стандартные названия значков (Этот компьютер, Корзина), случайные стандартные обои, экран блокировки и автосортировку иконок.',
       keywords: [
         'уборка',
@@ -288,7 +288,6 @@ window.DOCTOR_DATA = {
       code: [
         '@chcp 65001 >nul',
         '@echo off',
-        'net session >nul 2>&1 || (echo Ошибка: запустите файл через ПКМ -^> «Запуск от имени администратора» & pause & exit /b 1)',
         'title KiberБАЗА Доктор - Полная уборка и восстановление ПК после смены',
         'set "BAT_FILE=%~f0"',
         'powershell -NoProfile -ExecutionPolicy Bypass -Command "$c = ((Get-Content -LiteralPath $env:BAT_FILE -Encoding UTF8 -Raw) -split \'(?m)^:KIBER_PS_BEGIN\\r?$\', 2)[1]; Invoke-Expression $c"',
@@ -466,6 +465,8 @@ window.DOCTOR_DATA = {
     {
       id: 'zapret',
       icon: 'shield',
+      mode: 'troubleshoot',
+      timeEstimate: '~2 мин',
       title: 'Zapret, YouTube и Discord',
       description: 'Не грузятся видео, Roblox, Discord или завис драйвер WinDivert',
       keywords: [
@@ -553,6 +554,9 @@ window.DOCTOR_DATA = {
     {
       id: 'projector',
       icon: 'projector',
+      mode: 'troubleshoot',
+      timeEstimate: '~1 мин',
+      manualLabel: 'клавиши',
       title: 'Проектор и экран',
       description: 'Синий экран, «Нет сигнала», обрезанная картинка или мигает HDMI',
       keywords: [
@@ -633,6 +637,8 @@ window.DOCTOR_DATA = {
     {
       id: 'audio',
       icon: 'volume',
+      mode: 'troubleshoot',
+      timeEstimate: '~2 мин',
       title: 'Звук и наушники',
       description: 'Тишина в наушниках, звук идет из проектора или не слышно микрофон',
       keywords: [
@@ -701,6 +707,8 @@ window.DOCTOR_DATA = {
     {
       id: 'network',
       icon: 'wifi',
+      mode: 'troubleshoot',
+      timeEstimate: '~2 мин',
       title: 'Интернет и Wi-Fi',
       description: 'Пропал Wi-Fi, «Без доступа к интернету» или не открываются никакие сайты',
       keywords: [
@@ -781,6 +789,8 @@ window.DOCTOR_DATA = {
     {
       id: 'software',
       icon: 'code',
+      mode: 'troubleshoot',
+      timeEstimate: '~2 мин',
       title: 'Учебный софт и ПК',
       description: 'Завис Roblox Studio, Minecraft, Blender, Unity, Scratch или тормозит ноутбук',
       keywords: [
@@ -877,6 +887,7 @@ window.DOCTOR_DATA = {
       title: 'Уборка после смены',
       badge: 'Чек-лист',
       mode: 'checklist',
+      timeEstimate: '~3 мин',
       description: '5 обязательных шагов закрытия класса: аккаунты, очистка ПК, зарядка и проектор',
       keywords: [
         'уборка',
@@ -914,9 +925,9 @@ window.DOCTOR_DATA = {
               description: 'Убедитесь, что нужные проекты сохранены в учебные папки или облако, а лишние скриншоты, картинки и временные архивы удалены с рабочего стола.'
             },
             {
-              title: 'Запустите скрипт уборки kiber-cleanup-shift.bat от администратора',
+              title: 'Запустите скрипт уборки kiber-cleanup-shift.bat',
               reportLabel: 'Запустили скрипт kiber-cleanup-shift.bat',
-              description: 'Запустите через ПКМ -> «Запуск от имени администратора». Скрипт закроет браузеры, удалит мусорное ПО (Мир Танков/Lesta, VK Play, Zona, MediaGet, uTorrent, BlueStacks, Amigo, Opera GX и др.), очистит Загрузки и Корзину, вернет стандартные названия системных значков, случайные стандартные обои, экран блокировки и автосортировку иконок.',
+              description: 'Обычный запуск двойным кликом (для системного мусора из Program Files можно запустить от администратора). Скрипт закроет браузеры, удалит мусорное ПО (Мир Танков/Lesta, VK Play, Zona, MediaGet, uTorrent, BlueStacks, Amigo, Opera GX и др.), очистит Загрузки и Корзину, вернет стандартные названия системных значков, случайные стандартные обои, экран блокировки и автосортировку иконок.',
               callout: {
                 type: 'warning',
                 title: 'Скрипт закроет браузеры и перезапустит Проводник',
