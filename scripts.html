@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Библиотека .bat-скриптов - KiberБАЗА | Доктор</title>
+  <meta name="description" content="Готовые .bat-скрипты для Windows: сброс Zapret, звука, Wi-Fi, снятие зависшего софта и уборка ПК после смены.">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('kb-doctor-theme');
+        var theme = saved === 'dark' || saved === 'light'
+          ? saved
+          : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.dataset.theme = theme;
+      } catch (e) {
+        document.documentElement.dataset.theme = 'light';
+      }
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body data-page="scripts">
+  <div id="app-header"></div>
+
+  <main class="page-main">
+    <div class="container">
+      <header>
+        <h1 class="page-title">Библиотека .bat-скриптов</h1>
+        <p class="page-subtitle">Файлы генерируются прямо в браузере в кодировке UTF-8 (CRLF) и работают на Windows без интернета.</p>
+      </header>
+
+      <div id="scripts-hints" class="info-strip" aria-label="Памятка по запуску скриптов"></div>
+
+      <div id="scripts-filters" class="filter-tabs" role="group" aria-label="Фильтр скриптов по категориям"></div>
+
+      <div id="scripts-list" class="scripts-list"></div>
+    </div>
+  </main>
+
+  <div id="app-footer"></div>
+
+  <script src="data/content.js"></script>
+  <script src="js/analytics.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/scripts.js"></script>
+</body>
+</html>

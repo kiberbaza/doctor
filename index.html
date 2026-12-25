@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KiberБАЗА | Доктор - Диагностика компьютерных классов</title>
+  <meta name="description" content="Быстрый офлайн-мастер диагностики компьютерных классов KIBERone: инструкции, .bat-скрипты и конструктор заявки.">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('kb-doctor-theme');
+        var theme = saved === 'dark' || saved === 'light'
+          ? saved
+          : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.dataset.theme = theme;
+      } catch (e) {
+        document.documentElement.dataset.theme = 'light';
+      }
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body data-page="home">
+  <div id="app-header"></div>
+
+  <main class="page-main">
+    <div class="container">
+      <section class="hero-search" aria-labelledby="home-title">
+        <h1 class="page-title" id="home-title">Что сломалось в классе?</h1>
+        <p class="page-subtitle">Найдите симптом за пару секунд или выберите раздел ниже. Работает даже без интернета.</p>
+
+        <div class="search-box">
+          <div class="search-input-wrap">
+            <svg class="icon search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input
+              type="search"
+              id="search-input"
+              class="search-input"
+              placeholder="Например: ютуб не грузит, нет сигнала, завис роблокс..."
+              autocomplete="off"
+              spellcheck="false"
+              aria-label="Поиск симптома или скрипта"
+            >
+            <div class="search-controls">
+              <button type="button" id="search-clear" class="search-clear-btn" aria-label="Очистить поиск" hidden>
+                <svg class="icon icon--xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="18" y1="6" x2="6" y2="18"></line>
+                  <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+              </button>
+              <kbd class="search-shortcut-hint" title="Нажмите / для быстрого поиска">/</kbd>
+            </div>
+          </div>
+          <div id="search-dropdown" class="search-dropdown" role="region" aria-label="Результаты поиска" hidden></div>
+        </div>
+
+        <div id="quick-tags" class="quick-tags"></div>
+      </section>
+
+      <section aria-labelledby="categories-title">
+        <div class="section-header">
+          <h2 class="section-title" id="categories-title">Разделы диагностики</h2>
+        </div>
+        <div id="category-grid" class="category-grid"></div>
+      </section>
+
+      <section class="featured-scripts-section" aria-labelledby="featured-scripts-title">
+        <div class="section-header">
+          <h2 class="section-title" id="featured-scripts-title">Экстренные .bat-скрипты</h2>
+          <a class="section-link" href="scripts.html">
+            <span>Все скрипты</span>
+            <svg class="icon icon--xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </a>
+        </div>
+        <div id="featured-scripts-grid" class="featured-scripts-grid"></div>
+      </section>
+    </div>
+  </main>
+
+  <div id="app-footer"></div>
+
+  <script src="data/content.js"></script>
+  <script src="js/analytics.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>

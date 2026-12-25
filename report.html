@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Конструктор заявки - KiberБАЗА | Доктор</title>
+  <meta name="description" content="Быстрое формирование структурированной заявки о поломке в компьютерном классе для рабочего чата.">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('kb-doctor-theme');
+        var theme = saved === 'dark' || saved === 'light'
+          ? saved
+          : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.dataset.theme = theme;
+      } catch (e) {
+        document.documentElement.dataset.theme = 'light';
+      }
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body data-page="report">
+  <div id="app-header"></div>
+
+  <main class="page-main">
+    <div class="container container--narrow">
+      <header>
+        <h1 class="page-title">Конструктор заявки о поломке</h1>
+        <p class="page-subtitle">Соберите короткое сообщение с деталями и скопируйте его для рабочего чата.</p>
+      </header>
+
+      <div id="context-banner" class="context-banner" hidden>
+        <div class="context-banner-text">
+          <svg class="icon icon--xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="16" x2="12" y2="12"></line>
+            <line x1="12" y1="8" x2="12.01" y2="8"></line>
+          </svg>
+          <span id="context-banner-text"></span>
+        </div>
+        <button type="button" id="reset-context-btn" class="btn btn--secondary btn--sm">Сбросить контекст</button>
+      </div>
+
+      <div class="report-layout">
+        <form class="report-form-card" id="report-form" onsubmit="return false;">
+          <div class="form-section">
+            <label class="form-label">Рабочее место</label>
+            <div id="workstation-chips" class="chip-grid" role="group" aria-label="Выбор рабочего места"></div>
+            <div id="custom-place-wrap" class="custom-place-wrap" hidden>
+              <input
+                type="text"
+                id="custom-place-input"
+                class="form-input"
+                placeholder="Например: ПК-14, роутер в коридоре, колонки у доски"
+                autocomplete="off"
+              >
+            </div>
+          </div>
+
+          <div class="form-section">
+            <label class="form-label" for="problem-select">Что случилось</label>
+            <select id="problem-select" class="form-select"></select>
+          </div>
+
+          <div class="form-section">
+            <label class="form-label">Срочность</label>
+            <div id="urgency-chips" class="chip-grid" role="group" aria-label="Выбор срочности"></div>
+          </div>
+
+          <div class="form-section">
+            <label class="form-label">Что уже попробовали</label>
+            <p class="form-hint">Отметьте шаги, чтобы техподдержка не просила повторять их заново.</p>
+            <div id="tried-steps-list" class="checklist-options"></div>
+          </div>
+
+          <div class="form-section">
+            <label class="form-label" for="comment-input">Короткий комментарий</label>
+            <textarea
+              id="comment-input"
+              class="form-textarea"
+              placeholder="Например: картинка мигает при касании штекера, похоже на перебитый провод."
+            ></textarea>
+          </div>
+        </form>
+
+        <aside class="preview-card" aria-label="Предпросмотр заявки">
+          <div class="preview-header">
+            <h2 class="section-title">Готовое сообщение</h2>
+            <span class="badge badge--neutral">Plain text</span>
+          </div>
+          <div id="ticket-preview" class="preview-box" aria-live="polite"></div>
+          <div class="preview-actions">
+            <button type="button" id="copy-ticket-btn" class="btn btn--primary">
+              <svg class="icon icon--xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+              <span>Скопировать для рабочего чата</span>
+            </button>
+            <button type="button" id="clear-form-btn" class="btn btn--secondary">Очистить форму</button>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <div id="app-footer"></div>
+
+  <script src="data/content.js"></script>
+  <script src="js/analytics.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/report.js"></script>
+</body>
+</html>

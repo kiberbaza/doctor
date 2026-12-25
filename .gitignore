@@ -1,0 +1,9 @@
+# Исходник логотипа (в проекте используется оптимизированный assets/logo-doctor.jpg)
+лого.jpeg
+
+# Системные и временные файлы
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+.vscode/

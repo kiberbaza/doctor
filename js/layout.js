@@ -1,0 +1,140 @@
+(function () {
+  var utils = window.DoctorUtils;
+  var data = window.DOCTOR_DATA;
+
+  function renderThemeIcon(theme) {
+    return theme === 'dark' ? utils.icon('sun') : utils.icon('moon');
+  }
+
+  function getThemeButtonTitle(theme) {
+    return theme === 'dark' ? 'Переключить на светлую тему' : 'Переключить на темную тему';
+  }
+
+  function renderHeader(activePage) {
+    var mount = document.getElementById('app-header');
+    if (!mount || !data) {
+      return;
+    }
+
+    var config = data.config;
+    var theme = utils.getTheme();
+
+    var ecoLinksHtml = (config.ecosystemLinks || []).map(function (item) {
+      return '<a class="nav-link nav-link--external" href="' + utils.escapeHtml(item.url) + '" target="_blank" rel="noopener noreferrer">' +
+        '<span>' + utils.escapeHtml(item.label) + '</span>' +
+        utils.icon('external-link', 'icon--xs') +
+        '</a>';
+    }).join('');
+
+    var internalLinks = [
+      { id: 'scripts', label: 'Скрипты', href: 'scripts.html' },
+      { id: 'report', label: 'Поломка', href: 'report.html' }
+    ];
+
+    var internalLinksHtml = internalLinks.map(function (item) {
+      var isActive = activePage === item.id;
+      return '<a class="nav-link' + (isActive ? ' is-active' : '') + '" href="' + item.href + '"' +
+        (isActive ? ' aria-current="page"' : '') + '>' +
+        utils.escapeHtml(item.label) +
+        '</a>';
+    }).join('');
+
+    mount.innerHTML =
+      '<header class="site-header">' +
+        '<div class="header-inner">' +
+          '<a class="brand-link" href="index.html" aria-label="' + utils.escapeHtml(config.appName) + ' - На главную">' +
+            '<span class="brand-badge">' +
+              '<img class="brand-logo-img" src="' + utils.escapeHtml(config.logoPath) + '" alt="KiberБАЗА | ДОКТОР">' +
+            '</span>' +
+          '</a>' +
+          '<nav class="header-nav" aria-label="Основная навигация">' +
+            '<div class="nav-group nav-group--eco">' + ecoLinksHtml + '</div>' +
+            '<span class="nav-divider" aria-hidden="true"></span>' +
+            '<div class="nav-group nav-group--internal">' + internalLinksHtml + '</div>' +
+          '</nav>' +
+          '<div class="header-actions">' +
+            '<button type="button" class="icon-btn" id="theme-toggle" aria-label="' + utils.escapeHtml(getThemeButtonTitle(theme)) + '" title="' + utils.escapeHtml(getThemeButtonTitle(theme)) + '">' +
+              renderThemeIcon(theme) +
+            '</button>' +
+            '<button type="button" class="icon-btn mobile-menu-btn" id="mobile-menu-toggle" aria-expanded="false" aria-controls="mobile-nav-drawer" aria-label="Открыть меню">' +
+              utils.icon('menu') +
+            '</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="mobile-nav" id="mobile-nav-drawer" hidden>' +
+          '<div class="mobile-nav-inner">' +
+            '<div class="mobile-nav-section">' +
+              '<div class="mobile-nav-label">Инструмент</div>' +
+              '<a class="mobile-nav-link' + (activePage === 'home' ? ' is-active' : '') + '" href="index.html">Диагностика</a>' +
+              internalLinks.map(function (item) {
+                var isActive = activePage === item.id;
+                return '<a class="mobile-nav-link' + (isActive ? ' is-active' : '') + '" href="' + item.href + '">' + utils.escapeHtml(item.label) + '</a>';
+              }).join('') +
+            '</div>' +
+            '<div class="mobile-nav-section">' +
+              '<div class="mobile-nav-label">Экосистема KiberБАЗА</div>' +
+              (config.ecosystemLinks || []).map(function (item) {
+                return '<a class="mobile-nav-link" href="' + utils.escapeHtml(item.url) + '" target="_blank" rel="noopener noreferrer">' +
+                  '<span>' + utils.escapeHtml(item.label) + '</span>' +
+                  utils.icon('external-link', 'icon--xs') +
+                  '</a>';
+              }).join('') +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+      '</header>';
+
+    var themeBtn = document.getElementById('theme-toggle');
+    if (themeBtn) {
+      themeBtn.addEventListener('click', function () {
+        var nextTheme = utils.toggleTheme();
+        themeBtn.innerHTML = renderThemeIcon(nextTheme);
+        var label = getThemeButtonTitle(nextTheme);
+        themeBtn.setAttribute('aria-label', label);
+        themeBtn.setAttribute('title', label);
+      });
+    }
+
+    var menuBtn = document.getElementById('mobile-menu-toggle');
+    var drawer = document.getElementById('mobile-nav-drawer');
+    if (menuBtn && drawer) {
+      menuBtn.addEventListener('click', function () {
+        var isOpen = !drawer.hidden;
+        drawer.hidden = isOpen;
+        menuBtn.setAttribute('aria-expanded', String(!isOpen));
+        menuBtn.innerHTML = isOpen ? utils.icon('menu') : utils.icon('x');
+      });
+    }
+  }
+
+  function renderFooter() {
+    var mount = document.getElementById('app-footer');
+    if (!mount || !data) {
+      return;
+    }
+
+    var config = data.config;
+    mount.innerHTML =
+      '<footer class="site-footer">' +
+        '<div class="footer-inner">' +
+          '<div class="footer-cta">' +
+            '<span>Не нашли симптом?</span>' +
+            '<a class="footer-link" href="report.html">Сформировать заявку ' + utils.icon('arrow-right', 'icon--xs') + '</a>' +
+          '</div>' +
+          '<div class="footer-meta">' +
+            '<span>' + utils.escapeHtml(config.appName) + '</span>' +
+            '<span class="meta-dot" aria-hidden="true">·</span>' +
+            '<span>' + utils.escapeHtml(config.version) + '</span>' +
+            '<span class="meta-dot" aria-hidden="true">·</span>' +
+            '<span>Работает офлайн</span>' +
+          '</div>' +
+        '</div>' +
+      '</footer>';
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    var activePage = (document.body && document.body.dataset.page) || 'home';
+    renderHeader(activePage);
+    renderFooter();
+  });
+})();
