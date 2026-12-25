@@ -20,7 +20,11 @@
     var theme = utils.getTheme();
 
     var ecoLinksHtml = (config.ecosystemLinks || []).map(function (item) {
+      var logoHtml = item.iconPath
+        ? '<img class="nav-eco-logo" src="' + utils.escapeHtml(item.iconPath) + '" alt="" width="20" height="20">'
+        : '';
       return '<a class="nav-link nav-link--external" href="' + utils.escapeHtml(item.url) + '" target="_blank" rel="noopener noreferrer">' +
+        logoHtml +
         '<span>' + utils.escapeHtml(item.label) + '</span>' +
         utils.icon('external-link', 'icon--xs') +
         '</a>';
@@ -74,8 +78,11 @@
             '<div class="mobile-nav-section">' +
               '<div class="mobile-nav-label">Экосистема KiberБАЗА</div>' +
               (config.ecosystemLinks || []).map(function (item) {
+                var logoHtml = item.iconPath
+                  ? '<img class="nav-eco-logo" src="' + utils.escapeHtml(item.iconPath) + '" alt="" width="20" height="20">'
+                  : '';
                 return '<a class="mobile-nav-link" href="' + utils.escapeHtml(item.url) + '" target="_blank" rel="noopener noreferrer">' +
-                  '<span>' + utils.escapeHtml(item.label) + '</span>' +
+                  '<span class="mobile-nav-link-main">' + logoHtml + '<span>' + utils.escapeHtml(item.label) + '</span></span>' +
                   utils.icon('external-link', 'icon--xs') +
                   '</a>';
               }).join('') +

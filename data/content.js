@@ -10,11 +10,13 @@ window.DOCTOR_DATA = {
       {
         label: 'База знаний',
         url: 'https://guidekiberone.kaiten.site',
+        iconPath: 'assets/eco-kb.png',
         external: true
       },
       {
         label: 'Отчеты',
         url: 'https://kiberbaza.github.io/otchety/',
+        iconPath: 'assets/eco-otchety.png',
         external: true
       }
     ],
