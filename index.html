@@ -25,10 +25,11 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/studio.css">
 </head>
 <body data-page="home">
   <div id="app-header"></div>
@@ -36,8 +37,8 @@
   <main class="page-main">
     <div class="container">
       <section class="hero-search" aria-labelledby="home-title">
-        <h1 class="page-title" id="home-title">Что сломалось в классе?</h1>
-        <p class="page-subtitle">Найдите симптом за пару секунд или выберите раздел ниже. Работает даже без интернета.</p>
+        <h1 class="page-title" id="home-title">Что сломалось <span>в классе?</span></h1>
+        <p class="page-subtitle">Найдите инструкцию по симптому. Работает и без интернета.</p>
 
         <div class="search-box">
           <div class="search-input-wrap">
@@ -49,7 +50,7 @@
               type="search"
               id="search-input"
               class="search-input"
-              placeholder="Например: ютуб не грузит, нет сигнала, завис роблокс..."
+              placeholder="Например, нет сигнала"
               autocomplete="off"
               spellcheck="false"
               aria-label="Поиск симптома или скрипта"
@@ -98,7 +99,7 @@
   <script src="data/content.js"></script>
   <script src="js/analytics.js"></script>
   <script src="js/utils.js"></script>
-  <script src="js/layout.js"></script>
-  <script src="js/home.js"></script>
+  <script src="js/layout.js?v=2"></script>
+  <script src="js/home.js?v=2"></script>
 </body>
 </html>

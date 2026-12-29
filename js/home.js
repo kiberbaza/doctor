@@ -11,7 +11,7 @@
   var currentResults = [];
 
   function normalizeText(str) {
-    return String(str || '').toLowerCase().replace(/ё/g, 'е');
+    return String(str || '').toLowerCase().replace(/ё/g, 'е').replace(/[-‑–]/g, ' ');
   }
 
   function buildSearchIndex() {
@@ -73,6 +73,7 @@
       });
     });
 
+    items.forEach(function (item) { item.searchTitle = normalizeText(item.title); });
     searchIndex = items;
   }
 
@@ -94,7 +95,7 @@
       }
 
       var score = item.priority * 10;
-      if (normalizeText(item.title).indexOf(q) !== -1) {
+      if (item.searchTitle.indexOf(q) !== -1) {
         score += 30;
       }
       if (item.haystack.indexOf(q) !== -1) {
@@ -132,7 +133,7 @@
       dropdown.innerHTML =
         '<div class="search-empty">' +
           'По запросу «' + utils.escapeHtml(query) + '» ничего не найдено. ' +
-          '<a href="report.html">Сформировать заявку -></a>' +
+          '<a href="report.html">Сформировать заявку →</a>' +
         '</div>';
       dropdown.hidden = false;
       return;
@@ -209,13 +210,14 @@
     });
 
     input.addEventListener('focus', function () {
-      if (input.value.trim()) {
+      if (dropdown.hidden && input.value.trim()) {
         renderDropdown(querySearch(input.value), input.value);
       }
     });
 
     input.addEventListener('keydown', function (e) {
       if (e.key === 'Escape') {
+        e.preventDefault();
         if (!dropdown.hidden) {
           dropdown.hidden = true;
           return;
@@ -268,7 +270,7 @@
     });
 
     document.addEventListener('click', function (e) {
-      if (!e.target.closest('.search-box')) {
+      if (!e.target.closest('.search-box, #quick-tags')) {
         dropdown.hidden = true;
       }
     });
@@ -325,7 +327,7 @@
 
     var time = cat.timeEstimate || '~2 мин';
     if (categoryHasBatScript(cat)) {
-      return { text: 'Есть .bat · ' + time, isComplete: false };
+      return { text: time + ' · есть скрипт', isComplete: false };
     }
     var suffix = cat.manualLabel || 'без скриптов';
     return { text: time + ' · ' + suffix, isComplete: false };
@@ -344,7 +346,7 @@
 
       var meta = getCategoryFooterMeta(cat);
 
-      return '<a class="category-card" href="troubleshoot.html?category=' + encodeURIComponent(cat.id) + '">' +
+      return '<a class="category-card" data-category="' + utils.escapeHtml(cat.id) + '" href="troubleshoot.html?category=' + encodeURIComponent(cat.id) + '">' +
         '<div class="category-card-top">' +
           '<span class="category-icon">' + utils.icon(cat.icon, 'icon--lg') + '</span>' +
           badgeHtml +
@@ -417,7 +419,8 @@
     }
   });
 
-  window.addEventListener('storage', function () {
+  window.addEventListener('storage', function (e) {
+    if (e.key && e.key.indexOf('kb-doctor-checklist-') !== 0) return;
     renderCategories();
   });
 })();

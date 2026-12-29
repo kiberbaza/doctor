@@ -1,0 +1,173 @@
+/* Диагностика и инструменты класса */
+:root {
+  --container-wide:1152px; --container-narrow:856px; --header-height:68px;
+  --radius-card:18px; --radius-control:11px;
+  --shadow-card:0 3px 6px #19345206,0 1px 2px #142b4406;
+}
+:root,[data-theme=light] {
+  --bg-base:#f1f5fa; --bg-subtle:#edf3f8; --border-default:#d9e3ed;
+  --border-strong:#bdccdc; --text-primary:#102840; --text-secondary:#445e76;
+  --text-muted:#556f84; --accent:#007781; --accent-hover:#005e68; --accent-soft:#d9f6f1;
+}
+[data-theme=dark] {
+  --bg-base:#091525; --bg-surface:#122339; --bg-subtle:#192f48; --bg-header:#0e1e32;
+  --bg-surface-hover:#182f47; --border-default:#294159; --border-strong:#405f79;
+  --text-primary:#f5fbff; --text-secondary:#bfd1e1; --text-muted:#a2bbcc;
+  --accent:#54e4ca; --accent-soft:#123e43; --accent-hover:#8bf9df; --accent-text:#092837;
+}
+.site-header {background:var(--bg-header); backdrop-filter:none; -webkit-backdrop-filter:none}
+.brand-badge {border-radius:11px;background:#050a10}
+.nav-link {font-weight:600; min-height:38px; border-radius:10px}
+.nav-link.is-active,.mobile-nav-link.is-active {color:var(--accent); background:var(--accent-soft)}
+[data-page=report] .container {--container-narrow:1010px}
+.page-title {font-size:clamp(1.7rem,3.3vw,2.25rem); letter-spacing:-.04em; line-height:1.13}
+.page-subtitle {max-width:76ch;line-height:1.5}
+.hero-search {
+  position:relative; isolation:isolate; border-radius:24px;
+  background:#0b2643; padding:34px 3.5%; margin-bottom:30px; z-index:5;
+  box-shadow:0 7px 16px #042c4a0d;
+}
+.hero-search::before,.hero-search::after {content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1}
+.hero-search::before {background:radial-gradient(circle,#9fdcef3d 1px,transparent 1.5px) right center / 19px 19px, #103b55;mask-image:linear-gradient(90deg,transparent 40%,black)}
+.hero-search::after {background:url(../assets/workshop.svg) right 3% center / 34% auto no-repeat}
+.hero-search .page-title {font-size:clamp(1.85rem,3.6vw,2.85rem);color:white;letter-spacing:-.045em}
+.hero-search .page-title span {color:#64f2d5}
+.hero-search .page-subtitle {color:#c6dcec; margin:9px 0 0; font-size:.96rem}
+.hero-search > * {max-width:63%}
+.search-box {margin-top:22px}
+.search-input-wrap {border:2px solid transparent; background:white; border-radius:14px; box-shadow:0 4px 10px #04132726}
+.search-input-wrap:focus-within {border-color:#5cecd2;box-shadow:0 0 0 4px #5cecd22b}
+.search-input-wrap .search-input {height:52px;color:#0d2744;background:transparent;font-size:1.03rem}
+.search-input-wrap .search-input::placeholder,.search-input-wrap .search-icon,.search-input-wrap:focus-within .search-icon,.search-input-wrap .search-clear-btn {color:#516780}
+.search-shortcut-hint {background:#f1f6fc;color:#153855;border-color:#c5d5e0}
+.search-dropdown {max-height:min(46vh,390px);border-radius:14px; box-shadow:0 14px 36px #06142630}
+.search-result-item {padding-block:14px}
+.quick-tags {gap:7px; margin-top:14px}
+.quick-tags-label {display:none}
+.tag-chip {color:#e4f6ff; background:#153755;border-color:#355573; min-height:33px;padding:5px 12px}
+.tag-chip:hover,.tag-chip:focus-visible {border-color:#74eed6;color:#78f3dc;background:#10384d}
+.section-title {font-size:1.32rem;letter-spacing:-.035em;font-weight:700}
+.section-header {margin-bottom:15px}
+.category-card,.script-card,.mini-script-card,.preview-card,.report-form-card,.branch-card,.step-card {
+  box-shadow:var(--shadow-card);min-width:0;
+}
+.category-card,.branch-card,.mini-script-card {
+  transition:transform .19s ease-out,box-shadow .2s,border-color .2s;
+}
+.category-card {position:relative; gap:11px; padding:20px 22px 15px; --spot:#58c7fe; --pos:0%}
+[data-category=projector]{--spot:#ff955c;--pos:20%}
+[data-category=audio]{--spot:#ad87ff;--pos:40%}
+[data-category=network]{--spot:#43d7a9;--pos:60%}
+[data-category=software]{--spot:#f6bf39;--pos:80%}
+[data-category=cleanup]{--spot:#ec809c;--pos:100%}
+.category-card-top {align-items:center}
+.category-card .category-icon,.category-card:hover .category-icon {
+  width:53px;height:53px;border-radius:15px;
+  background:color-mix(in srgb,var(--spot) 18%,var(--bg-surface)) url(../assets/equipment.svg) var(--pos) center / 600% auto no-repeat;
+  transition:transform .23s ease;
+}
+.category-icon svg {display:none}
+.category-card-title {font-size:1.17rem;letter-spacing:-.025em;font-weight:700}
+.category-card-desc {font-size:.92rem;margin-top:5px;line-height:1.43}
+.category-card-foot {border-top:1px solid var(--border-default);padding-top:10px;color:var(--text-secondary)}
+.category-card-arrow {width:23px;height:23px;padding:3px;background:var(--bg-subtle);border-radius:50%;color:var(--text-primary)}
+.category-card:hover .category-card-arrow {background:var(--spot);color:#082137}
+@media (hover:hover) {
+  .category-card:hover,.mini-script-card:hover,.branch-card:hover {transform:translateY(-3px);box-shadow:0 10px 24px #062d5012; background:var(--bg-surface);border-color:var(--spot,var(--accent))}
+  .category-card:hover .category-icon {transform:rotate(-6deg) scale(1.06)}
+}
+.mini-script-title,.script-card-title,.branch-card-title {letter-spacing:-.02em;font-weight:700}
+.mini-script-file,.script-card-file {color:var(--accent)}
+.btn,.choice-chip,.filter-tab {font-weight:600;transition:background .16s, color .16s, transform .16s, border-color .16s}
+.btn:active,.choice-chip:active,.filter-tab:active {transform:scale(.97)}
+.btn--primary,.btn--secondary {min-height:42px}
+.btn--primary {box-shadow:0 2px 3px #052d4914}
+.info-strip,.progress-panel {border-radius:16px;background:var(--accent-soft);border-color:transparent;color:var(--text-primary)}
+.progress-fill {transition:width .32s ease-out}
+.step-item.is-done .step-card {background-color:color-mix(in srgb,var(--accent-soft) 64%,var(--bg-surface))}
+.step-item.is-done .step-check-btn {background:var(--accent);border-color:var(--accent);color:var(--accent-text)}
+.step-item .step-card {transition:background-color .2s,border-color .2s}
+.preview-card {border-top:4px solid var(--accent)}
+.preview-box {line-height:1.65;padding:16px;overflow-wrap:anywhere}
+.report-form-card,.preview-card {padding:24px}
+.form-select,.form-section,.report-layout,.preview-box {min-width:0;max-width:100%}
+.form-select {text-overflow:ellipsis}
+.form-section+.form-section {border-top:1px solid var(--border-default);padding-top:18px}
+.choice-chip {min-height:40px}
+@media(prefers-reduced-motion:no-preference) {
+  @keyframes reveal {from{opacity:0;transform:translateY(7px)}}
+  .hero-search,.category-card,.search-dropdown,.code-spoiler,.outcome-panel,.mobile-nav,.branch-card {animation:reveal .26s ease-out backwards}
+  .category-card:nth-child(3n+2){animation-delay:.045s}
+  .category-card:nth-child(3n){animation-delay:.09s}
+}
+@media(max-width:960px) {
+  .header-nav {display:none}
+  .mobile-menu-btn {display:inline-flex}
+  .hero-search {padding:26px}
+  .hero-search > * {max-width:67%}
+  .tag-chip {padding-inline:9px}
+}
+@media(max-width:860px){.report-layout {grid-template-columns:minmax(0,1fr)}}
+@media(max-width:680px) {
+  :root {--header-height:60px}
+  .header-inner {gap:8px; padding-inline:12px}
+  .brand-logo-img {width:min(44vw,174px);height:auto}
+  .header-actions {gap:6px}
+  .hero-search {padding:22px 17px 17px;border-radius:19px;margin-bottom:23px}
+  .hero-search > * {max-width:none}
+  .hero-search::after {background-size:min(34%,140px) auto;background-position:right 2% top 15px}
+  .hero-search .page-title {max-width:64%;font-size:clamp(1.48rem,6.6vw,2.1rem);text-wrap:balance}
+  .hero-search .page-title span {display:block}
+  .hero-search .page-subtitle {margin-top:18px;font-size:.89rem;max-width:100%}
+  .search-box {margin-top:15px}
+  .search-input-wrap .search-input {height:46px;font-size:1rem}
+  .quick-tags {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:11px}
+  .tag-chip {min-height:39px;font-size:.8rem;padding:4px 6px;justify-content:center;text-align:center;white-space:normal;line-height:1.2}
+  .category-card {display:grid;grid-template-columns:46px minmax(0,1fr);gap:10px 14px;padding:16px}
+  .category-card .category-icon,.category-card:hover .category-icon {width:46px;height:46px}
+  .category-card-top {align-items:flex-start}
+  .category-card-top .badge {display:none}
+  .category-card-title {font-size:1.06rem}
+  .category-card-foot {grid-column:1/-1}
+  .preview-card,.report-form-card {padding:16px}
+  .section-header {align-items:baseline;flex-wrap:wrap}
+  .section-title {font-size:1.18rem}
+}
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+/* На внутренних страницах сохраняем знак выбранного раздела. */
+[data-page=scripts] {--pos:80%;--spot:#f6bf39}
+[data-page=report] {--pos:100%;--spot:#ec809c}
+[data-category=zapret] {--pos:0%;--spot:#58c7fe}
+.page-main header:has(.page-title) {
+  display:grid;grid-template-columns:74px minmax(0,1fr);column-gap:18px;align-content:center;
+}
+.page-main header:has(.page-title)::before {
+  content:"";grid-row:1/3;align-self:start;aspect-ratio:1;border-radius:20px;
+  background:color-mix(in srgb,var(--spot) 22%,var(--bg-surface)) url(../assets/equipment.svg) var(--pos) center / 600% auto no-repeat;
+}
+[data-theme=dark] [data-category=network] .category-icon,
+[data-theme=dark] [data-category=network] header:has(.page-title)::before {background-color:#95dece}
+.form-label {font-size:1rem;font-weight:650}
+.form-textarea,.form-select,.form-input {font-size:.96rem}
+.branch-card {padding:22px;gap:12px}
+.branch-card-title {font-size:1.13rem}
+.branch-card-meta {color:var(--accent);font-weight:600}
+.step-title-btn {font-weight:700;font-size:1.05rem}
+.step-item.is-done .step-card {border-color:color-mix(in srgb,var(--accent) 25%,var(--border-default))}
+.code-block {max-height:55vh}
+.mobile-nav {max-height:calc(100dvh - var(--header-height));overflow-y:auto}
+@media(max-width:680px) {
+  .page-main header:has(.page-title) {grid-template-columns:48px minmax(0,1fr);column-gap:11px;align-items:center}
+  .page-main header:has(.page-title)::before {grid-row:1;border-radius:14px}
+  .page-main header .page-subtitle {grid-column:1/-1}
+  .page-main header .page-title {font-size:1.43rem;overflow-wrap:anywhere}
+  .form-textarea,.form-select,.form-input {font-size:1rem}
+  .branch-card {padding:17px}
+  .hero-search .page-title {min-height:clamp(54px,14vw,76px)}
+}
+@media(prefers-reduced-motion:no-preference) {
+  @keyframes check-step {0%{transform:scale(.88)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
+  .step-item.is-done .step-check-btn {animation:check-step .23s ease-out}
+}

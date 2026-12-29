@@ -127,6 +127,14 @@
     banner.hidden = false;
   }
 
+  function updateSelection(mount, key, value) {
+    mount.querySelectorAll('[data-' + key + ']').forEach(function (chip) {
+      var selected = chip.dataset[key] === value;
+      chip.classList.toggle('is-selected', selected);
+      chip.setAttribute('aria-pressed', String(selected));
+    });
+  }
+
   function renderWorkstations() {
     var mount = document.getElementById('workstation-chips');
     var customWrap = document.getElementById('custom-place-wrap');
@@ -168,7 +176,7 @@
       return '<optgroup label="' + utils.escapeHtml(cat.title) + '">' + options + '</optgroup>';
     }).join('');
 
-    select.innerHTML = groupsHtml + '<option value="custom">Другая проблема (уточню в комментарии)</option>';
+    select.innerHTML = groupsHtml + '<option value="custom">Другая проблема</option>';
     select.value = formState.problemValue;
   }
 
@@ -218,7 +226,7 @@
 
       var parsedSteps = [];
       if (params.steps) {
-        parsedSteps = params.steps.split(',')
+        parsedSteps = params.steps.split(',').filter(function (s) { return /^\d+$/.test(s.trim()); })
           .map(function (s) { return Number(s.trim()); })
           .filter(function (n) { return !isNaN(n) && n >= 0; });
       }
@@ -291,7 +299,9 @@
         }
         var nextPlace = btn.dataset.place;
         formState.workstation = formState.workstation === nextPlace ? '' : nextPlace;
-        renderWorkstations();
+        updateSelection(wsMount, 'place', formState.workstation);
+        var wrap = document.getElementById('custom-place-wrap');
+        if (wrap) wrap.hidden = formState.workstation !== '__other__';
         if (formState.workstation === '__other__') {
           var customInput = document.getElementById('custom-place-input');
           if (customInput) {
@@ -314,6 +324,12 @@
     if (problemSelect) {
       problemSelect.addEventListener('change', function () {
         formState.problemValue = problemSelect.value;
+        if (formState.hasContext) {
+          formState.hasContext = false;
+          formState.contextSummary = '';
+          clearUrlQuery();
+          renderContextBanner();
+        }
         loadTriedStepsForProblem([]);
         renderTriedSteps();
         updatePreview();
@@ -328,7 +344,7 @@
           return;
         }
         formState.urgencyId = btn.dataset.urgency;
-        renderUrgencyChips();
+        updateSelection(urgencyMount, 'urgency', formState.urgencyId);
         updatePreview();
       });
     }

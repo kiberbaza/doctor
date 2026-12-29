@@ -25,10 +25,11 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/studio.css">
 </head>
 <body data-page="report">
   <div id="app-header"></div>
@@ -36,7 +37,7 @@
   <main class="page-main">
     <div class="container container--narrow">
       <header>
-        <h1 class="page-title">Конструктор заявки о поломке</h1>
+        <h1 class="page-title">Заявка в поддержку</h1>
         <p class="page-subtitle">Соберите короткое сообщение с деталями и скопируйте его для рабочего чата.</p>
       </header>
 
@@ -97,7 +98,6 @@
         <aside class="preview-card" aria-label="Предпросмотр заявки">
           <div class="preview-header">
             <h2 class="section-title">Готовое сообщение</h2>
-            <span class="badge badge--neutral">Plain text</span>
           </div>
           <div id="ticket-preview" class="preview-box" aria-live="polite"></div>
           <div class="preview-actions">
@@ -120,7 +120,7 @@
   <script src="data/content.js"></script>
   <script src="js/analytics.js"></script>
   <script src="js/utils.js"></script>
-  <script src="js/layout.js"></script>
-  <script src="js/report.js"></script>
+  <script src="js/layout.js?v=2"></script>
+  <script src="js/report.js?v=2"></script>
 </body>
 </html>

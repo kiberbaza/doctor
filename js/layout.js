@@ -18,6 +18,7 @@
 
     var config = data.config;
     var theme = utils.getTheme();
+    if (activePage === 'troubleshoot') activePage = 'home';
 
     var ecoLinksHtml = (config.ecosystemLinks || []).map(function (item) {
       var logoHtml = item.iconPath
@@ -31,8 +32,9 @@
     }).join('');
 
     var internalLinks = [
+      { id: 'home', label: 'Диагностика', href: 'index.html' },
       { id: 'scripts', label: 'Скрипты', href: 'scripts.html' },
-      { id: 'report', label: 'Поломка', href: 'report.html' }
+      { id: 'report', label: 'Заявка', href: 'report.html' }
     ];
 
     var internalLinksHtml = internalLinks.map(function (item) {
@@ -69,7 +71,6 @@
           '<div class="mobile-nav-inner">' +
             '<div class="mobile-nav-section">' +
               '<div class="mobile-nav-label">Инструмент</div>' +
-              '<a class="mobile-nav-link' + (activePage === 'home' ? ' is-active' : '') + '" href="index.html"' + (activePage === 'home' ? ' aria-current="page"' : '') + '>Диагностика</a>' +
               internalLinks.map(function (item) {
                 var isActive = activePage === item.id;
                 return '<a class="mobile-nav-link' + (isActive ? ' is-active' : '') + '" href="' + item.href + '"' + (isActive ? ' aria-current="page"' : '') + '>' + utils.escapeHtml(item.label) + '</a>';
@@ -101,7 +102,7 @@
         themeBtn.setAttribute('title', label);
         var metaTheme = document.querySelector('meta[name="theme-color"]');
         if (metaTheme) {
-          metaTheme.setAttribute('content', nextTheme === 'dark' ? '#050A10' : '#FFFFFF');
+          metaTheme.setAttribute('content', nextTheme === 'dark' ? '#0e1e32' : '#FFFFFF');
         }
       });
     }
@@ -113,6 +114,7 @@
         if (drawer.hidden) return;
         drawer.hidden = true;
         menuBtn.setAttribute('aria-expanded', 'false');
+        menuBtn.setAttribute('aria-label', 'Открыть меню');
         menuBtn.innerHTML = utils.icon('menu');
         if (restoreFocus) {
           menuBtn.focus();
@@ -127,6 +129,7 @@
         } else {
           drawer.hidden = false;
           menuBtn.setAttribute('aria-expanded', 'true');
+          menuBtn.setAttribute('aria-label', 'Закрыть меню');
           menuBtn.innerHTML = utils.icon('x');
         }
       });
@@ -144,7 +147,7 @@
       });
 
       window.addEventListener('resize', function () {
-        if (window.innerWidth > 680 && !drawer.hidden) {
+        if (window.innerWidth > 960 && !drawer.hidden) {
           closeMobileMenu(false);
         }
       });

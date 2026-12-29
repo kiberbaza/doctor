@@ -90,7 +90,7 @@
           '</button>' +
         '</div>' +
         '<div class="code-spoiler" data-code-box="' + utils.escapeHtml(scr.id) + '"' + (isOpen ? '' : ' hidden') + '>' +
-          '<pre class="code-block"><code>' + utils.escapeHtml(scr.code) + '</code></pre>' +
+          '<pre class="code-block"><code>' + (isOpen ? utils.escapeHtml(scr.code) : '') + '</code></pre>' +
         '</div>' +
       '</article>';
     }).join('');
@@ -99,7 +99,8 @@
   function focusHashScript() {
     var hash = window.location.hash || '';
     if (hash.indexOf('#script-') === 0) {
-      var id = decodeURIComponent(hash.slice('#script-'.length));
+      var id;
+      try { id = decodeURIComponent(hash.slice('#script-'.length)); } catch (_) { return; }
       if (utils.getScriptById(id)) {
         if (activeFilter !== 'all') {
           activeFilter = 'all';
@@ -111,12 +112,13 @@
         if (el) {
           el.classList.add('is-target');
           setTimeout(function () {
-            el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            el.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'center' });
           }, 60);
           setTimeout(function () {
             el.classList.remove('is-target');
           }, 2200);
         }
+        return true;
       }
     }
   }
@@ -124,8 +126,7 @@
   document.addEventListener('DOMContentLoaded', function () {
     renderHints();
     renderFilterTabs();
-    renderScriptsList();
-    focusHashScript();
+    if (!focusHashScript()) renderScriptsList();
     window.addEventListener('hashchange', focusHashScript);
 
     var filtersMount = document.getElementById('scripts-filters');
@@ -179,6 +180,8 @@
           openSpoilers[id] = !openSpoilers[id];
           var box = listMount.querySelector('[data-code-box="' + id + '"]');
           if (box) {
+            var code = box.querySelector('code');
+            if (openSpoilers[id] && !code.textContent) code.textContent = utils.getScriptById(id).code;
             box.hidden = !openSpoilers[id];
           }
           toggleBtn.setAttribute('aria-expanded', String(!!openSpoilers[id]));

@@ -301,7 +301,7 @@
       '</header>' +
       '<div class="progress-panel">' +
         '<div class="progress-header">' +
-          '<span class="progress-label tabular-nums" id="progress-text">Выполнено 0 из ' + br.steps.length + '</span>' +
+          '<span class="progress-label tabular-nums" aria-live="polite" id="progress-text">Выполнено 0 из ' + br.steps.length + '</span>' +
           '<span class="tabular-nums" id="progress-pct" style="color:var(--text-muted);font-weight:600;">0%</span>' +
         '</div>' +
         '<div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>' +
@@ -400,6 +400,7 @@
     }
 
     state.category = category;
+    mount.dataset.category = category.id;
 
     var branch = utils.getBranchById(category, params.branch);
     if (!branch && (category.branches.length === 1 || category.mode === 'checklist')) {
