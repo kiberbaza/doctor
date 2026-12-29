@@ -16,7 +16,10 @@
   --accent:#54e4ca; --accent-soft:#123e43; --accent-hover:#8bf9df; --accent-text:#092837;
 }
 .site-header {background:var(--bg-header); backdrop-filter:none; -webkit-backdrop-filter:none}
-.brand-badge {border-radius:11px;background:#050a10}
+.brand-filters {position:absolute;pointer-events:none}
+.brand-badge {background:transparent;border:0;padding:0}
+.brand-logo-img {filter:url("#brand-light")}
+[data-theme=dark] .brand-logo-img {filter:url("#brand-dark")}
 .nav-link {font-weight:600; min-height:38px; border-radius:10px}
 .nav-link.is-active,.mobile-nav-link.is-active {color:var(--accent); background:var(--accent-soft)}
 [data-page=report] .container {--container-narrow:1010px}

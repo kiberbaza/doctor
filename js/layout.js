@@ -49,6 +49,18 @@
       '<header class="site-header">' +
         '<div class="header-inner">' +
           '<a class="brand-link" href="index.html" aria-label="' + utils.escapeHtml(config.appName) + ' - На главную">' +
+            // The original JPG contains a dark matte. Use its blue channel as alpha,
+            // keeping both the lettering and the mark aligned on either theme.
+            '<svg class="brand-filters" width="0" height="0" aria-hidden="true" focusable="false">' +
+              '<defs>' +
+                '<filter id="brand-dark" color-interpolation-filters="sRGB">' +
+                  '<feColorMatrix values="1.15 0 0 0 -.09  0 1.1 0 0 -.06  0 0 1.1 0 -.03  0 0 1.26 0 -.18"/>' +
+                '</filter>' +
+                '<filter id="brand-light" color-interpolation-filters="sRGB">' +
+                  '<feColorMatrix values="0 0 0 0 .025  -.36 0 0 0 .49  -.44 0 0 0 .68  0 0 1.26 0 -.18"/>' +
+                '</filter>' +
+              '</defs>' +
+            '</svg>' +
             '<span class="brand-badge">' +
               '<img class="brand-logo-img" src="' + utils.escapeHtml(config.logoPath) + '" alt="KiberБАЗА | ДОКТОР">' +
             '</span>' +
