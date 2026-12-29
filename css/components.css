@@ -6,7 +6,9 @@
   position: sticky;
   top: 0;
   z-index: 40;
-  background-color: var(--bg-header);
+  background-color: color-mix(in srgb, var(--bg-header) 92%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border-default);
 }
 
@@ -455,6 +457,11 @@
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-card);
   padding: var(--space-2);
+  box-shadow: 0 14px 36px rgba(15, 23, 42, 0.16);
+}
+
+[data-theme="dark"] .search-dropdown {
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.48);
 }
 
 .search-dropdown[hidden] {
@@ -1064,6 +1071,12 @@
   color: var(--text-muted);
 }
 
+.inline-script-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
 /* Outcome & Checklist Footer Cards */
 .outcome-panel {
   margin-top: var(--space-6);
@@ -1212,6 +1225,12 @@
   background-color: var(--bg-surface);
   border: 1px solid var(--border-default);
   border-radius: var(--radius-card);
+  transition: border-color var(--transition-base), box-shadow var(--transition-base);
+}
+
+.script-card.is-target {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--focus-ring);
 }
 
 .script-card-head {
@@ -1450,11 +1469,16 @@
   border: 1px solid var(--border-default);
   border-radius: var(--radius-control);
   cursor: pointer;
-  transition: border-color var(--transition-fast);
+  transition: border-color var(--transition-fast), background-color var(--transition-fast);
 }
 
 .checkbox-row:hover {
   border-color: var(--border-strong);
+}
+
+.checkbox-row:has(input:checked) {
+  border-color: var(--accent);
+  background-color: var(--accent-soft);
 }
 
 .checkbox-row input[type="checkbox"] {
@@ -1523,9 +1547,14 @@
   background-color: var(--bg-surface);
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-control);
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.18);
   opacity: 0;
   transform: translateY(8px);
   transition: opacity var(--transition-fast), transform var(--transition-fast);
+}
+
+[data-theme="dark"] .toast {
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.5);
 }
 
 .toast.is-visible {

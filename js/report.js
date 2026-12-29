@@ -371,6 +371,7 @@
     }
 
     var copyBtn = document.getElementById('copy-ticket-btn');
+    var copyResetTimer = null;
     if (copyBtn) {
       copyBtn.addEventListener('click', function () {
         var message = buildMessageText();
@@ -381,6 +382,14 @@
                 urgency: formState.urgencyId,
                 problem: formState.problemValue
               });
+            }
+            var labelSpan = copyBtn.querySelector('span');
+            if (labelSpan) {
+              labelSpan.textContent = 'Скопировано в буфер';
+              if (copyResetTimer) clearTimeout(copyResetTimer);
+              copyResetTimer = setTimeout(function () {
+                labelSpan.textContent = 'Скопировать для рабочего чата';
+              }, 1800);
             }
             utils.showToast('Заявка скопирована для рабочего чата', 'success');
           } else {

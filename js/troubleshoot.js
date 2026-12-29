@@ -132,10 +132,13 @@
           '</div>' +
           '<div class="inline-script-hint">' + utils.escapeHtml(script.title) + '</div>' +
         '</div>' +
-        '<button type="button" class="btn btn--primary btn--sm" data-download-script="' + utils.escapeHtml(script.id) + '">' +
-          utils.icon('download', 'icon--xs') +
-          '<span>Скачать .bat</span>' +
-        '</button>' +
+        '<div class="inline-script-actions">' +
+          '<button type="button" class="btn btn--primary btn--sm" data-download-script="' + utils.escapeHtml(script.id) + '">' +
+            utils.icon('download', 'icon--xs') +
+            '<span>Скачать .bat</span>' +
+          '</button>' +
+          '<a class="section-link" href="scripts.html#script-' + encodeURIComponent(script.id) + '">Код</a>' +
+        '</div>' +
       '</div>' +
       '<div class="inline-script-hint">' + utils.escapeHtml(data.config.smartScreenHint) + '</div>' +
     '</div>';
@@ -204,7 +207,7 @@
           utils.icon('check-circle', 'callout-icon') +
           '<div>' +
             '<div class="callout-title">Смена закрыта!</div>' +
-            '<div class="callout-text">Все 5 обязательных пунктов уборки выполнены. Спасибо за порядок в классе.</div>' +
+            '<div class="callout-text">Все ' + total + ' обязательных пунктов уборки выполнены. Спасибо за порядок в классе.</div>' +
           '</div>' +
         '</div>' +
         '<div class="outcome-title">Управление чек-листом</div>' +

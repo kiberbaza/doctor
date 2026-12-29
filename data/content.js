@@ -9,7 +9,7 @@ window.DOCTOR_DATA = {
     ecosystemLinks: [
       {
         label: 'База знаний',
-        url: 'https://guidekiberone.kaiten.site',
+        url: 'https://kiberbaza.github.io/main/',
         iconPath: 'assets/eco-kb.png',
         external: true
       },

@@ -10,11 +10,15 @@
   var activeResultIndex = -1;
   var currentResults = [];
 
+  function normalizeText(str) {
+    return String(str || '').toLowerCase().replace(/ё/g, 'е');
+  }
+
   function buildSearchIndex() {
     var items = [];
 
     (data.categories || []).forEach(function (cat) {
-      var catText = [cat.title, cat.description].concat(cat.keywords || []).join(' ').toLowerCase();
+      var catText = normalizeText([cat.title, cat.description].concat(cat.keywords || []).join(' '));
       items.push({
         type: 'category',
         badge: cat.mode === 'checklist' ? 'Чек-лист' : 'Раздел',
@@ -29,11 +33,15 @@
         if (cat.branches.length === 1 && cat.mode === 'checklist') {
           return;
         }
-        var brText = [cat.title, br.title, br.summary]
-          .concat(cat.keywords || [])
-          .concat(br.keywords || [])
-          .join(' ')
-          .toLowerCase();
+        var stepText = (br.steps || []).map(function (st) {
+          return [st.title, st.description].join(' ');
+        }).join(' ');
+        var brText = normalizeText(
+          [cat.title, br.title, br.summary, stepText]
+            .concat(cat.keywords || [])
+            .concat(br.keywords || [])
+            .join(' ')
+        );
 
         items.push({
           type: 'branch',
@@ -48,10 +56,11 @@
     });
 
     (data.scripts || []).forEach(function (scr) {
-      var scrText = [scr.title, scr.filename, scr.description, scr.categoryLabel]
-        .concat(scr.keywords || [])
-        .join(' ')
-        .toLowerCase();
+      var scrText = normalizeText(
+        [scr.title, scr.filename, scr.description, scr.categoryLabel]
+          .concat(scr.keywords || [])
+          .join(' ')
+      );
 
       items.push({
         type: 'script',
@@ -68,7 +77,7 @@
   }
 
   function querySearch(rawQuery) {
-    var q = String(rawQuery || '').trim().toLowerCase();
+    var q = normalizeText(rawQuery).trim();
     if (!q) {
       return [];
     }
@@ -85,7 +94,7 @@
       }
 
       var score = item.priority * 10;
-      if (item.title.toLowerCase().indexOf(q) !== -1) {
+      if (normalizeText(item.title).indexOf(q) !== -1) {
         score += 30;
       }
       if (item.haystack.indexOf(q) !== -1) {
@@ -207,7 +216,14 @@
 
     input.addEventListener('keydown', function (e) {
       if (e.key === 'Escape') {
-        applyQuery('');
+        if (!dropdown.hidden) {
+          dropdown.hidden = true;
+          return;
+        }
+        if (input.value) {
+          applyQuery('');
+          return;
+        }
         input.blur();
         return;
       }

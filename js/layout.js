@@ -69,10 +69,10 @@
           '<div class="mobile-nav-inner">' +
             '<div class="mobile-nav-section">' +
               '<div class="mobile-nav-label">Инструмент</div>' +
-              '<a class="mobile-nav-link' + (activePage === 'home' ? ' is-active' : '') + '" href="index.html">Диагностика</a>' +
+              '<a class="mobile-nav-link' + (activePage === 'home' ? ' is-active' : '') + '" href="index.html"' + (activePage === 'home' ? ' aria-current="page"' : '') + '>Диагностика</a>' +
               internalLinks.map(function (item) {
                 var isActive = activePage === item.id;
-                return '<a class="mobile-nav-link' + (isActive ? ' is-active' : '') + '" href="' + item.href + '">' + utils.escapeHtml(item.label) + '</a>';
+                return '<a class="mobile-nav-link' + (isActive ? ' is-active' : '') + '" href="' + item.href + '"' + (isActive ? ' aria-current="page"' : '') + '>' + utils.escapeHtml(item.label) + '</a>';
               }).join('') +
             '</div>' +
             '<div class="mobile-nav-section">' +
@@ -99,17 +99,54 @@
         var label = getThemeButtonTitle(nextTheme);
         themeBtn.setAttribute('aria-label', label);
         themeBtn.setAttribute('title', label);
+        var metaTheme = document.querySelector('meta[name="theme-color"]');
+        if (metaTheme) {
+          metaTheme.setAttribute('content', nextTheme === 'dark' ? '#050A10' : '#FFFFFF');
+        }
       });
     }
 
     var menuBtn = document.getElementById('mobile-menu-toggle');
     var drawer = document.getElementById('mobile-nav-drawer');
     if (menuBtn && drawer) {
-      menuBtn.addEventListener('click', function () {
+      function closeMobileMenu(restoreFocus) {
+        if (drawer.hidden) return;
+        drawer.hidden = true;
+        menuBtn.setAttribute('aria-expanded', 'false');
+        menuBtn.innerHTML = utils.icon('menu');
+        if (restoreFocus) {
+          menuBtn.focus();
+        }
+      }
+
+      menuBtn.addEventListener('click', function (e) {
+        e.stopPropagation();
         var isOpen = !drawer.hidden;
-        drawer.hidden = isOpen;
-        menuBtn.setAttribute('aria-expanded', String(!isOpen));
-        menuBtn.innerHTML = isOpen ? utils.icon('menu') : utils.icon('x');
+        if (isOpen) {
+          closeMobileMenu(false);
+        } else {
+          drawer.hidden = false;
+          menuBtn.setAttribute('aria-expanded', 'true');
+          menuBtn.innerHTML = utils.icon('x');
+        }
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !drawer.hidden) {
+          closeMobileMenu(true);
+        }
+      });
+
+      document.addEventListener('click', function (e) {
+        if (!drawer.hidden && !e.target.closest('.site-header')) {
+          closeMobileMenu(false);
+        }
+      });
+
+      window.addEventListener('resize', function () {
+        if (window.innerWidth > 680 && !drawer.hidden) {
+          closeMobileMenu(false);
+        }
       });
     }
   }

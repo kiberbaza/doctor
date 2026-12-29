@@ -96,18 +96,26 @@
     }).join('');
   }
 
-  function handleInitialHash() {
+  function focusHashScript() {
     var hash = window.location.hash || '';
     if (hash.indexOf('#script-') === 0) {
       var id = decodeURIComponent(hash.slice('#script-'.length));
       if (utils.getScriptById(id)) {
+        if (activeFilter !== 'all') {
+          activeFilter = 'all';
+          renderFilterTabs();
+        }
         openSpoilers[id] = true;
         renderScriptsList();
         var el = document.getElementById('script-' + id);
         if (el) {
+          el.classList.add('is-target');
           setTimeout(function () {
             el.scrollIntoView({ behavior: 'smooth', block: 'center' });
           }, 60);
+          setTimeout(function () {
+            el.classList.remove('is-target');
+          }, 2200);
         }
       }
     }
@@ -117,7 +125,8 @@
     renderHints();
     renderFilterTabs();
     renderScriptsList();
-    handleInitialHash();
+    focusHashScript();
+    window.addEventListener('hashchange', focusHashScript);
 
     var filtersMount = document.getElementById('scripts-filters');
     if (filtersMount) {
@@ -146,6 +155,15 @@
           var script = utils.getScriptById(copyBtn.dataset.copyScript);
           if (script) {
             utils.copyToClipboard(utils.toCrlf(script.code)).then(function (ok) {
+              if (ok) {
+                var labelSpan = copyBtn.querySelector('span');
+                if (labelSpan) {
+                  labelSpan.textContent = 'Скопировано';
+                  setTimeout(function () {
+                    labelSpan.textContent = 'Копировать код';
+                  }, 1800);
+                }
+              }
               utils.showToast(
                 ok ? 'Код ' + script.filename + ' скопирован' : 'Не удалось скопировать код',
                 ok ? 'success' : 'danger'
